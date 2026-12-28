@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff5f7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Always Here">
+  <title>Always Here ♡</title>
+  <style>
+    :root{--pink:#d77d98;--deep:#704653;--muted:#967782;--line:#f0dce2}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:var(--deep);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at 10% 0%,#fcebf0 0,transparent 34%),linear-gradient(180deg,#fff8fa,#fffafb 55%,#fff4f7)}
+    main{width:min(100%,480px);margin:auto;padding:max(28px,env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
+    header{text-align:center;padding:24px 8px 22px}.eyebrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted)}
+    h1{font-family:Georgia,serif;font-size:42px;font-weight:500;margin:12px 0 8px;letter-spacing:-1.5px}.intro{color:var(--muted);line-height:1.65;font-size:14px;max-width:310px;margin:0 auto}.heart{color:var(--pink)}
+    .card{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 8px 28px rgba(126,74,91,.055)}
+    .call-card{text-align:center;background:linear-gradient(145deg,#f9e5eb,#fff5f7);padding:23px 20px}.icon{font-size:25px;margin-bottom:7px}
+    h2{font-family:Georgia,serif;font-size:21px;font-weight:500;margin:4px 0 8px}p{line-height:1.65;font-size:14px;color:var(--muted);margin:6px 0 14px}
+    button{width:100%;border:0;border-radius:15px;padding:15px 16px;font-size:15px;font-weight:650;cursor:pointer;color:white;background:var(--pink);box-shadow:0 7px 16px rgba(215,125,152,.2);-webkit-tap-highlight-color:transparent}
+    button.secondary{color:var(--deep);background:#fff0f4;box-shadow:none;border:1px solid var(--line);margin-top:10px}
+    .message{min-height:70px;border-radius:15px;background:#fff7f9;padding:15px;color:#805d69;line-height:1.65;font-family:Georgia,serif;font-size:16px;margin:12px 0}
+    .small{font-size:12px;color:#a58b94;text-align:center;margin-top:18px}.letter{display:none;white-space:pre-line;background:#fff7f9;border-radius:15px;padding:16px;line-height:1.8;color:#805d69;font-family:Georgia,serif;font-size:15px;margin-top:12px}
+    footer{text-align:center;padding:18px 8px 8px;color:#b08f9a;font-family:Georgia,serif;font-size:14px}
+    .setup{display:none}.setup input{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;font-size:16px;margin:8px 0 10px;color:var(--deep);background:#fff}
+  </style>
+</head>
+<body>
+<main>
+  <header><div class="eyebrow">a little place for you</div><h1>Always Here <span class="heart">♡</span></h1><p class="intro">Hey love. Take a breath. Whatever is on your mind, you don't have to carry it all at once.</p></header>
+
+  <section class="card call-card">
+    <div class="icon">♡</div><h2>Need to hear my voice?</h2><p>No need to find the right words. If you want to talk, I'm one tap away.</p>
+    <button id="callButton">Call me ♡</button>
+    <button class="secondary" id="changeNumber">Set or change call number</button>
+    <div class="setup" id="setup">
+      <p>Enter the phone number to call, including the country code (for example, +60…). It will be saved only in this browser on this device.</p>
+      <input id="phoneInput" type="tel" inputmode="tel" autocomplete="tel" placeholder="+60 1X-XXXX XXXX">
+      <button id="saveNumber">Save number</button>
+    </div>
+  </section>
+
+  <section class="card"><div class="icon">🫂</div><h2>When your mind feels too loud</h2><p>Read this slowly. You don't have to solve everything right now.</p><div class="message" id="overthink">You are allowed to pause. A difficult thought is not automatically a fact, and you don't have to figure everything out tonight.</div><button class="secondary" onclick="newMessage('overthink')">I need another reminder</button></section>
+  <section class="card"><div class="icon">🌙</div><h2>Can't sleep, love?</h2><p>Let your shoulders relax. Breathe in gently, then breathe out slowly.</p><div class="message" id="sleep">For tonight, let tomorrow wait. You deserve rest, even if everything isn't settled yet.</div><button class="secondary" onclick="newMessage('sleep')">A little bedtime comfort</button></section>
+  <section class="card"><div class="icon">💌</div><h2>A little letter for you</h2><p>Open this whenever you need a reminder.</p><button class="secondary" onclick="toggleLetter()">Open my letter</button><div class="letter" id="letter">Hi love,
+
+I hope you remember that you matter, that your feelings matter, and that you don't have to pretend to be okay all the time.
+
+You can reach out when you need comfort. You don't need a perfect reason or the perfect words. If I'm available, I'd love to listen.
+
+Take things one moment at a time. Be gentle with yourself.
+
+You are loved. Always. ♡</div></section>
+  <section class="card" style="text-align:center"><div class="icon">🌷</div><h2>A reminder for today</h2><div class="message" id="daily">You are loved, you are worthy of care, and you deserve softness today.</div><button class="secondary" onclick="newMessage('daily')">Another little reminder</button></section>
+  <footer>Whenever you need a little comfort, ♡</footer><div class="small">A gentle reminder, never an obligation. It's okay to rest, and it's okay to reach out.</div>
+</main>
+<script>
+const messages={
+overthink:["You are allowed to pause. A difficult thought is not automatically a fact, and you don't have to figure everything out tonight.","Take one breath at a time. You don't need to solve tomorrow while you're still living today.","Your feelings are real, but they don't have to make every decision for you. Give yourself a little kindness.","It's okay to ask for reassurance. You are not a burden for having feelings.","Let's slow everything down. What is one small thing that would help you feel calmer right now?"],
+sleep:["For tonight, let tomorrow wait. You deserve rest, even if everything isn't settled yet.","Unclench your jaw, relax your shoulders, and let the bed hold you. You can try again tomorrow.","You don't need to earn rest by finishing everything. Rest is allowed, even on messy days.","Breathe in gently for four counts, then out slowly for six. Repeat a few times, without forcing it.","I hope the night feels a little softer. Put your worries down for a while; they can wait until morning."],
+daily:["You are loved, you are worthy of care, and you deserve softness today.","You don't have to be perfect to be loved. Being you is enough.","One small step is still progress. Be proud of yourself for making it through today.","May you find a little peace in the ordinary moments today. You deserve that.","You matter on the good days, the hard days, and all the quiet days in between."]
+};
+function newMessage(type){const el=document.getElementById(type);const options=messages[type].filter(m=>m!==el.textContent);el.textContent=options[Math.floor(Math.random()*options.length)];}
+function toggleLetter(){const el=document.getElementById('letter');el.style.display=el.style.display==='block'?'none':'block';}
+const setup=document.getElementById('setup'),phoneInput=document.getElementById('phoneInput');
+function showSetup(){phoneInput.value=localStorage.getItem('alwaysHereCallNumber')||'';setup.style.display=setup.style.display==='block'?'none':'block';}
+document.getElementById('changeNumber').addEventListener('click',showSetup);
+document.getElementById('saveNumber').addEventListener('click',()=>{const number=phoneInput.value.trim();if(!/^\+?[0-9][0-9\s()-]{7,18}$/.test(number)){alert('Please enter a valid phone number, including the country code.');return;}localStorage.setItem('alwaysHereCallNumber',number.replace(/[\s()-]/g,''));setup.style.display='none';alert('Call number saved on this device. ♡');});
+document.getElementById('callButton').addEventListener('click',()=>{const number=localStorage.getItem('alwaysHereCallNumber');if(!number){setup.style.display='block';phoneInput.focus();return;}window.location.href='tel:'+number;});
+</script>
+</body>
+</html>
