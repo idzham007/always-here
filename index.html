@@ -44,11 +44,11 @@ footer{text-align:center;padding:18px 8px 8px;color:#b08f9a;font:14px Georgia,se
 
 <section class="card"><div class="icon">🫂</div><h2>When your mind feels too loud</h2><p>Sayang, read this slowly. You don't have to solve everything right now.</p>
 <div class="message" id="overthink">Baby, just because a thought feels scary doesn't mean it's true. Take a breath first, okay? One thing at a time.</div>
-<button class="secondary" onclick="newMessage('overthink')">I need a little reassurance</button></section>
+<button class="secondary" id="overthinkButton">I need a little reassurance</button></section>
 
 <section class="card"><div class="icon">🌙</div><h2>Can't sleep, sayang?</h2><p>Relax your shoulders. Tarik nafas slowly, then let it go.</p>
 <div class="message" id="sleep">Baby, you don't have to figure everything out tonight. Let tomorrow wait for a while. For now, just rest. You deserve that too.</div>
-<button class="secondary" onclick="newMessage('sleep')">I need something calming</button></section>
+<button class="secondary" id="sleepButton">I need something calming</button></section>
 
 <section class="card"><div class="icon">📷</div><h2>Little moments I keep</h2><p>Some ordinary days that became special because they were with you.</p>
 <div class="gallery">
@@ -62,7 +62,7 @@ footer{text-align:center;padding:18px 8px 8px;color:#b08f9a;font:14px Georgia,se
 </div></section>
 
 <section class="card"><div class="icon">💌</div><h2>A little letter for Nuri</h2><p>Open this whenever you need a reminder of the love and effort behind these words.</p>
-<button class="secondary" onclick="toggleLetter()">Read my letter ♡</button>
+<button class="secondary" id="letterButton">Read my letter ♡</button>
 <div class="letter" id="letter">Dear Nuri Sayang,
 
 On the days when your mind feels heavy, I hope you remember this: you don't have to go through everything on your own. And on the good days too, I hope you remember that I'm here — not only when things are difficult, but in the ordinary little moments as well.
@@ -82,12 +82,12 @@ Idzham, who always trying his best for you and for us ♡</div></section>
 
 <section class="card"><div class="icon">💊</div><h2>A gentle reminder, sayang</h2><p>Have you taken your medication today, baby?</p>
 <div class="message" id="medication">Just a little reminder to take your medicine according to your prescribed routine. Be gentle with yourself, okay? ♡</div>
-<button class="secondary" onclick="newMessage('medication')">Another little reminder</button>
+<button class="secondary" id="medicationButton">Another little reminder</button>
 <div class="med-note">Follow the schedule given by your doctor. If you're unsure about a dose, check with your pharmacist or doctor rather than guessing.</div></section>
 
 <section class="card" style="text-align:center"><div class="icon">🌷</div><h2>A little reminder for today</h2>
 <div class="message" id="daily">Sayang, you are loved and you matter. You deserve kindness, patience and peace — especially from yourself.</div>
-<button class="secondary" onclick="newMessage('daily')">One more reminder, please</button></section>
+<button class="secondary" id="dailyButton">One more reminder, please</button></section>
 <footer>Made by me, with love. For you, Nuri. ♡</footer>
 <div class="small">No pressure to call or reply. This is just a little space to remind you to take care of yourself, and that you can reach out whenever you want.</div>
 </main><script>
@@ -122,7 +122,11 @@ medication:[
 "Just checking in, baby — medication reminder. No rush, just follow your usual routine. Take care of yourself for you. ♡",
 "Hey sayang, have you had your medicine today? Please follow the timing your doctor gave you.",
 "Little reminder from me: your wellbeing matters. Don't forget your prescribed medication, baby.",
-"Sayang, if you're unsure whether you've taken a dose, don't guess or take extra. Check your instructions or ask your pharmacist/doctor."
+"Sayang, if you're unsure whether you've taken a dose, don't guess or take extra. Check your instructions or ask your pharmacist/doctor.",
+"A small reminder to look after yourself, baby. Follow the medication routine your doctor set for you. ♡",
+"Sayang, your health matters. If it's time for your medicine, take it as prescribed, okay? No pressure — just a gentle reminder from me.",
+"Hey baby, remember to keep to the schedule your doctor gave you. And if anything feels unclear, it's okay to ask your pharmacist or doctor. ♡",
+"One little thing at a time, sayang. Your medication is part of taking care of yourself, so follow your prescribed routine."
 ],
 daily:[
 "Sayang, you are loved and you matter. You deserve kindness, patience and peace — especially from yourself.",
@@ -137,8 +141,14 @@ daily:[
 "Sending you a little hug through this screen. You matter, Nuri. Always. ♡"
 ]};
 function newMessage(type){const el=document.getElementById(type);const choices=messages[type].filter(m=>m!==el.textContent);el.textContent=choices[Math.floor(Math.random()*choices.length)];}
-function toggleLetter(){const el=document.getElementById('letter');el.style.display=el.style.display==='block'?'none':'block';}
-const DEFAULT_CALL_NUMBER='+60196798491';\nconst setup=document.getElementById('setup'),phoneInput=document.getElementById('phoneInput');
+function toggleLetter(){const el=document.getElementById('letter');const opening=el.style.display!=='block';el.style.display=opening?'block':'none';document.getElementById('letterButton').textContent=opening?'Close my letter ♡':'Read my letter ♡';}
+document.getElementById('overthinkButton').addEventListener('click',()=>newMessage('overthink'));
+document.getElementById('sleepButton').addEventListener('click',()=>newMessage('sleep'));
+document.getElementById('medicationButton').addEventListener('click',()=>newMessage('medication'));
+document.getElementById('dailyButton').addEventListener('click',()=>newMessage('daily'));
+document.getElementById('letterButton').addEventListener('click',toggleLetter);
+const DEFAULT_CALL_NUMBER='+60196798491';
+const setup=document.getElementById('setup'),phoneInput=document.getElementById('phoneInput');
 function showSetup(){phoneInput.value=localStorage.getItem('alwaysHereCallNumber')||DEFAULT_CALL_NUMBER;setup.style.display=setup.style.display==='block'?'none':'block';}
 document.getElementById('changeNumber').addEventListener('click',showSetup);
 document.getElementById('saveNumber').addEventListener('click',()=>{const number=phoneInput.value.trim();if(!/^\+?[0-9][0-9\s()-]{7,18}$/.test(number)){alert('Please enter a valid phone number, including the country code.');return;}localStorage.setItem('alwaysHereCallNumber',number.replace(/[\s()-]/g,''));setup.style.display='none';alert('Number saved on this device. ♡');});
