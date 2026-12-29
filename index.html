@@ -1,73 +1,146 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fff5f7">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Always Here">
-  <title>Always Here ♡</title>
-  <style>
-    :root{--pink:#d77d98;--deep:#704653;--muted:#967782;--line:#f0dce2}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;color:var(--deep);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at 10% 0%,#fcebf0 0,transparent 34%),linear-gradient(180deg,#fff8fa,#fffafb 55%,#fff4f7)}
-    main{width:min(100%,480px);margin:auto;padding:max(28px,env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
-    header{text-align:center;padding:24px 8px 22px}.eyebrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted)}
-    h1{font-family:Georgia,serif;font-size:42px;font-weight:500;margin:12px 0 8px;letter-spacing:-1.5px}.intro{color:var(--muted);line-height:1.65;font-size:14px;max-width:310px;margin:0 auto}.heart{color:var(--pink)}
-    .card{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 8px 28px rgba(126,74,91,.055)}
-    .call-card{text-align:center;background:linear-gradient(145deg,#f9e5eb,#fff5f7);padding:23px 20px}.icon{font-size:25px;margin-bottom:7px}
-    h2{font-family:Georgia,serif;font-size:21px;font-weight:500;margin:4px 0 8px}p{line-height:1.65;font-size:14px;color:var(--muted);margin:6px 0 14px}
-    button{width:100%;border:0;border-radius:15px;padding:15px 16px;font-size:15px;font-weight:650;cursor:pointer;color:white;background:var(--pink);box-shadow:0 7px 16px rgba(215,125,152,.2);-webkit-tap-highlight-color:transparent}
-    button.secondary{color:var(--deep);background:#fff0f4;box-shadow:none;border:1px solid var(--line);margin-top:10px}
-    .message{min-height:70px;border-radius:15px;background:#fff7f9;padding:15px;color:#805d69;line-height:1.65;font-family:Georgia,serif;font-size:16px;margin:12px 0}
-    .small{font-size:12px;color:#a58b94;text-align:center;margin-top:18px}.letter{display:none;white-space:pre-line;background:#fff7f9;border-radius:15px;padding:16px;line-height:1.8;color:#805d69;font-family:Georgia,serif;font-size:15px;margin-top:12px}
-    footer{text-align:center;padding:18px 8px 8px;color:#b08f9a;font-family:Georgia,serif;font-size:14px}
-    .setup{display:none}.setup input{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;font-size:16px;margin:8px 0 10px;color:var(--deep);background:#fff}
-  </style>
-</head>
-<body>
-<main>
-  <header><div class="eyebrow">a little place for you</div><h1>Always Here <span class="heart">♡</span></h1><p class="intro">Hey love. Take a breath. Whatever is on your mind, you don't have to carry it all at once.</p></header>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff5f7"><meta name="description" content="A little page made with love, just for Nuri."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Always Here">
+<title>Always Here ♡</title>
+<style>
+:root{--pink:#d77d98;--deep:#704653;--muted:#967782;--line:#f0dce2}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--deep);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at 10% 0%,#fcebf0 0,transparent 34%),linear-gradient(180deg,#fff8fa,#fffafb 55%,#fff4f7)}
+.hero-photo{position:relative;overflow:hidden;border-radius:24px;margin:0 0 18px;height:260px;box-shadow:0 12px 30px rgba(126,74,91,.13);background:#ead7d9}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block;filter:saturate(.9)}
+.hero-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(35,20,24,.48))}
+.hero-caption{position:absolute;z-index:1;bottom:15px;left:18px;color:white;font:italic 17px Georgia,serif;text-shadow:0 1px 8px #38242b}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gallery figure{margin:0;overflow:hidden;border-radius:16px;background:#fff1f4;border:1px solid var(--line)}
+.gallery img{display:block;width:100%;height:180px;object-fit:cover}
+.gallery figcaption{padding:9px 10px 11px;color:#987783;font:italic 13px Georgia,serif}
+.gallery figure.wide{grid-column:1/-1}
+.gallery figure.wide img{height:220px}
 
-  <section class="card call-card">
-    <div class="icon">♡</div><h2>Need to hear my voice?</h2><p>No need to find the right words. If you want to talk, I'm one tap away.</p>
-    <button id="callButton">Call me ♡</button>
-    <button class="secondary" id="changeNumber">Set or change call number</button>
-    <div class="setup" id="setup">
-      <p>Enter the phone number to call, including the country code (for example, +60…). It will be saved only in this browser on this device.</p>
-      <input id="phoneInput" type="tel" inputmode="tel" autocomplete="tel" placeholder="+60 1X-XXXX XXXX">
-      <button id="saveNumber">Save number</button>
-    </div>
-  </section>
+main{width:min(100%,480px);margin:auto;padding:max(28px,env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
+header{text-align:center;padding:24px 8px 22px}.eyebrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted)}
+h1{font:500 42px Georgia,serif;margin:12px 0 8px;letter-spacing:-1.5px}.intro{color:var(--muted);line-height:1.7;font-size:14px;max-width:340px;margin:auto}.heart{color:var(--pink)}
+.card{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 8px 28px rgba(126,74,91,.055)}
+.call-card{text-align:center;background:linear-gradient(145deg,#f9e5eb,#fff5f7);padding:23px 20px}.icon{font-size:25px;margin-bottom:7px}
+h2{font:500 21px Georgia,serif;margin:4px 0 8px}p{line-height:1.7;font-size:14px;color:var(--muted);margin:6px 0 14px}
+button{width:100%;border:0;border-radius:15px;padding:15px 16px;font-size:15px;font-weight:650;cursor:pointer;color:white;background:var(--pink);box-shadow:0 7px 16px rgba(215,125,152,.2)}
+button.secondary{color:var(--deep);background:#fff0f4;box-shadow:none;border:1px solid var(--line);margin-top:10px}
+.message{min-height:76px;border-radius:15px;background:#fff7f9;padding:15px;color:#805d69;line-height:1.75;font:16px/1.75 Georgia,serif;margin:12px 0}
+.small{font-size:12px;color:#a58b94;text-align:center;margin-top:18px}.letter{display:none;white-space:pre-line;background:#fff7f9;border-radius:15px;padding:16px;line-height:1.85;color:#805d69;font:15px/1.85 Georgia,serif;margin-top:12px}
+footer{text-align:center;padding:18px 8px 8px;color:#b08f9a;font:14px Georgia,serif}.setup{display:none}
+.setup input{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;font-size:16px;margin:8px 0 10px;color:var(--deep);background:#fff}
+.med-note{font-size:12px;color:#9a7b86;line-height:1.6;margin-top:10px}
+</style></head><body><main>
+<header><div class="eyebrow">a little place for you, Nuri</div><h1>Always Here <span class="heart">♡</span></h1>
+<p class="intro">I made this little page for you, sayang. A few words from me, some of our memories, and a reminder that you can always take things one moment at a time.</p></header>
+<section class="hero-photo"><img src="images/us-selfie.jpeg" alt="A happy selfie of us together"><div class="hero-caption">a little piece of us ♡</div></section>
 
-  <section class="card"><div class="icon">🫂</div><h2>When your mind feels too loud</h2><p>Read this slowly. You don't have to solve everything right now.</p><div class="message" id="overthink">You are allowed to pause. A difficult thought is not automatically a fact, and you don't have to figure everything out tonight.</div><button class="secondary" onclick="newMessage('overthink')">I need another reminder</button></section>
-  <section class="card"><div class="icon">🌙</div><h2>Can't sleep, love?</h2><p>Let your shoulders relax. Breathe in gently, then breathe out slowly.</p><div class="message" id="sleep">For tonight, let tomorrow wait. You deserve rest, even if everything isn't settled yet.</div><button class="secondary" onclick="newMessage('sleep')">A little bedtime comfort</button></section>
-  <section class="card"><div class="icon">💌</div><h2>A little letter for you</h2><p>Open this whenever you need a reminder.</p><button class="secondary" onclick="toggleLetter()">Open my letter</button><div class="letter" id="letter">Hi love,
+<section class="card call-card"><div class="icon">♡</div><h2>Need to hear my voice, baby?</h2>
+<p>If you need someone to listen, or you just miss hearing my voice, you can call me whenever you feel like you need me.</p>
+<button id="callButton">Call saya, sayang ♡</button><button class="secondary" id="changeNumber">Set or change call number</button>
+<div class="setup" id="setup"><p>Enter the phone number to call, including the country code (for example, +60). It will only be saved in this browser on this device.</p>
+<input id="phoneInput" type="tel" inputmode="tel" autocomplete="tel" placeholder="+60 1X-XXXX XXXX"><button id="saveNumber">Save number</button></div></section>
 
-I hope you remember that you matter, that your feelings matter, and that you don't have to pretend to be okay all the time.
+<section class="card"><div class="icon">🫂</div><h2>When your mind feels too loud</h2><p>Sayang, read this slowly. You don't have to solve everything right now.</p>
+<div class="message" id="overthink">Baby, just because a thought feels scary doesn't mean it's true. Take a breath first, okay? One thing at a time.</div>
+<button class="secondary" onclick="newMessage('overthink')">I need a little reassurance</button></section>
 
-You can reach out when you need comfort. You don't need a perfect reason or the perfect words. If I'm available, I'd love to listen.
+<section class="card"><div class="icon">🌙</div><h2>Can't sleep, sayang?</h2><p>Relax your shoulders. Tarik nafas slowly, then let it go.</p>
+<div class="message" id="sleep">Baby, you don't have to figure everything out tonight. Let tomorrow wait for a while. For now, just rest. You deserve that too.</div>
+<button class="secondary" onclick="newMessage('sleep')">I need something calming</button></section>
 
-Take things one moment at a time. Be gentle with yourself.
+<section class="card"><div class="icon">📷</div><h2>Little moments I keep</h2><p>Some ordinary days that became special because they were with you.</p>
+<div class="gallery">
+<figure><img src="images/nuri-cafe.jpeg" alt="Nuri sitting at a cafe"><figcaption>That pretty little cafe moment</figcaption></figure>
+<figure><img src="images/tulips.jpeg" alt="Nuri holding pink tulips"><figcaption>Flowers for my favourite girl</figcaption></figure>
+<figure class="wide"><img src="images/us-smile.jpeg" alt="Us smiling together"><figcaption>One of my favourite pictures of us ♡</figcaption></figure>
+<figure><img src="images/photo-booth.jpeg" alt="Our photo booth pictures"><figcaption>Our silly photo booth memories</figcaption></figure>
+<figure><img src="images/coffee-date.jpeg" alt="Us having a drink together"><figcaption>Just us, having a little date</figcaption></figure>
+<figure><img src="images/city-day.jpeg" alt="Nuri out for a day in the city"><figcaption>A day out with you</figcaption></figure>
+<figure><img src="images/flowers.jpeg" alt="A bouquet of flowers"><figcaption>A little something I brought you</figcaption></figure>
+</div></section>
 
-You are loved. Always. ♡</div></section>
-  <section class="card" style="text-align:center"><div class="icon">🌷</div><h2>A reminder for today</h2><div class="message" id="daily">You are loved, you are worthy of care, and you deserve softness today.</div><button class="secondary" onclick="newMessage('daily')">Another little reminder</button></section>
-  <footer>Whenever you need a little comfort, ♡</footer><div class="small">A gentle reminder, never an obligation. It's okay to rest, and it's okay to reach out.</div>
-</main>
-<script>
+<section class="card"><div class="icon">💌</div><h2>A little letter for Nuri</h2><p>Open this whenever you need a reminder of the love and effort behind these words.</p>
+<button class="secondary" onclick="toggleLetter()">Read my letter ♡</button>
+<div class="letter" id="letter">Dear Nuri Sayang,
+
+On the days when your mind feels heavy, I hope you remember this: you don't have to go through everything on your own. And on the good days too, I hope you remember that I'm here — not only when things are difficult, but in the ordinary little moments as well.
+
+I hope you remember the times I came over just to see you, the calls we shared every day, and our little sleep calls before we drifted off. Even on my way to work, I'd still make time for a video call on my motorbike, just because seeing your face for a while made my day feel better.
+
+I hope you remember the rainy days too — the times I rode through the rain just to get to you, and the times I didn't mind getting soaked as long as you could stay under the umbrella. Those moments weren't about making a big gesture. I did them because being there with you mattered to me.
+
+I'm telling you all this not to make you feel that you owe me anything, and not because love should be measured by what someone does. I just want you to have something real to look back on when you need reminding that my care for you has been genuine. I have tried, in my own ways, to show up, make time and choose us.
+
+I know I won't get everything right every time. I'm still learning, and I'm still trying to be better — for you, for myself, and for us. You can always tell me what you need, and you don't have to find the perfect words.
+
+So on the good days, enjoy them and let yourself be happy. On the hard days, take things one little step at a time. You are loved, sayang. I hope you never forget that.
+
+With love,
+Idzham, who always trying his best for you and for us ♡</div></section>
+
+<section class="card"><div class="icon">💊</div><h2>A gentle reminder, sayang</h2><p>Have you taken your medication today, baby?</p>
+<div class="message" id="medication">Just a little reminder to take your medicine according to your prescribed routine. Be gentle with yourself, okay? ♡</div>
+<button class="secondary" onclick="newMessage('medication')">Another little reminder</button>
+<div class="med-note">Follow the schedule given by your doctor. If you're unsure about a dose, check with your pharmacist or doctor rather than guessing.</div></section>
+
+<section class="card" style="text-align:center"><div class="icon">🌷</div><h2>A little reminder for today</h2>
+<div class="message" id="daily">Sayang, you are loved and you matter. You deserve kindness, patience and peace — especially from yourself.</div>
+<button class="secondary" onclick="newMessage('daily')">One more reminder, please</button></section>
+<footer>Made by me, with love. For you, Nuri. ♡</footer>
+<div class="small">No pressure to call or reply. This is just a little space to remind you to take care of yourself, and that you can reach out whenever you want.</div>
+</main><script>
 const messages={
-overthink:["You are allowed to pause. A difficult thought is not automatically a fact, and you don't have to figure everything out tonight.","Take one breath at a time. You don't need to solve tomorrow while you're still living today.","Your feelings are real, but they don't have to make every decision for you. Give yourself a little kindness.","It's okay to ask for reassurance. You are not a burden for having feelings.","Let's slow everything down. What is one small thing that would help you feel calmer right now?"],
-sleep:["For tonight, let tomorrow wait. You deserve rest, even if everything isn't settled yet.","Unclench your jaw, relax your shoulders, and let the bed hold you. You can try again tomorrow.","You don't need to earn rest by finishing everything. Rest is allowed, even on messy days.","Breathe in gently for four counts, then out slowly for six. Repeat a few times, without forcing it.","I hope the night feels a little softer. Put your worries down for a while; they can wait until morning."],
-daily:["You are loved, you are worthy of care, and you deserve softness today.","You don't have to be perfect to be loved. Being you is enough.","One small step is still progress. Be proud of yourself for making it through today.","May you find a little peace in the ordinary moments today. You deserve that.","You matter on the good days, the hard days, and all the quiet days in between."]
-};
-function newMessage(type){const el=document.getElementById(type);const options=messages[type].filter(m=>m!==el.textContent);el.textContent=options[Math.floor(Math.random()*options.length)];}
+overthink:[
+"Baby, just because a thought feels scary doesn't mean it's true. Take a breath first, okay? One thing at a time.",
+"Sayang, you don't have to solve tomorrow tonight. Focus on what you need right now. Slowly, okay?",
+"Your feelings are valid, baby. But you don't have to believe every thought that comes when you're feeling scared. Give yourself a little time.",
+"It's okay to need reassurance, sayang. You don't have to feel guilty for having feelings or asking someone to listen.",
+"Let's slow things down for a bit. What's one small thing that could make you feel a little calmer right now?",
+"Baby, pause kejap. Breathe in, breathe out. You don't need to assume the worst before you know what's actually happening.",
+"Sayang, one difficult moment doesn't define the whole story. Give yourself space before deciding what it means.",
+"You don't need to have all the answers right now, baby. It's okay to take a break and come back to it later.",
+"Kalau rasa too much, take a step back for a moment. Drink some water, breathe, and let your mind settle first.",
+"Baby, you're allowed to ask for comfort. You don't have to explain perfectly why you need it."
+],
+sleep:[
+"Baby, you don't have to figure everything out tonight. Let tomorrow wait for a while. For now, just rest. You deserve that too.",
+"Sayang, relax your shoulders and unclench your jaw. Take a slow breath. You can try again tomorrow.",
+"You don't need to get everything done to deserve some rest, baby. Rest is important too.",
+"Try breathing in slowly for four counts, then breathe out for six. Repeat a few times. No need to rush.",
+"I hope tonight feels a little lighter for you. Let the things without answers wait until tomorrow, okay?",
+"Close your eyes for a bit, sayang. You can put the worries down for tonight. It's okay to rest.",
+"Baby, no need to force yourself to sleep. Just get comfy, breathe slowly and let your body rest.",
+"One day at a time, sayang. Tonight, your only job is to rest as gently as you can.",
+"Kalau belum mengantuk, it's okay. Put your phone down for a little while, get cosy and let yourself unwind.",
+"Goodnight, baby. I hope your mind gets quieter and your heart feels a little lighter."
+],
+medication:[
+"Baby, gentle reminder: have you taken your medication according to your usual prescribed schedule today? ♡",
+"Sayang, jangan lupa your medicine, okay? Take it the way your doctor prescribed. One small act of care for yourself.",
+"Just checking in, baby — medication reminder. No rush, just follow your usual routine. Take care of yourself for you. ♡",
+"Hey sayang, have you had your medicine today? Please follow the timing your doctor gave you.",
+"Little reminder from me: your wellbeing matters. Don't forget your prescribed medication, baby.",
+"Sayang, if you're unsure whether you've taken a dose, don't guess or take extra. Check your instructions or ask your pharmacist/doctor."
+],
+daily:[
+"Sayang, you are loved and you matter. You deserve kindness, patience and peace — especially from yourself.",
+"Baby, you don't have to be perfect to be loved. You are enough as you are.",
+"Even a small step is still progress, sayang. Give yourself credit for getting through today.",
+"I hope something small made you smile today. You deserve happy little moments too.",
+"On good days, bad days and ordinary days, you still matter. Jangan lupa tu, baby.",
+"Take it easy on yourself today, sayang. You're doing the best you can with what you have right now.",
+"Just a reminder, baby: you don't have to earn rest, care or kindness. You deserve them already.",
+"Hope today gives you a little reason to smile, sayang. And if it doesn't, tomorrow is another chance.",
+"You're allowed to have slow days. Be patient with yourself, okay?",
+"Sending you a little hug through this screen. You matter, Nuri. Always. ♡"
+]};
+function newMessage(type){const el=document.getElementById(type);const choices=messages[type].filter(m=>m!==el.textContent);el.textContent=choices[Math.floor(Math.random()*choices.length)];}
 function toggleLetter(){const el=document.getElementById('letter');el.style.display=el.style.display==='block'?'none':'block';}
-const setup=document.getElementById('setup'),phoneInput=document.getElementById('phoneInput');
-function showSetup(){phoneInput.value=localStorage.getItem('alwaysHereCallNumber')||'';setup.style.display=setup.style.display==='block'?'none':'block';}
+const DEFAULT_CALL_NUMBER='+60196798491';\nconst setup=document.getElementById('setup'),phoneInput=document.getElementById('phoneInput');
+function showSetup(){phoneInput.value=localStorage.getItem('alwaysHereCallNumber')||DEFAULT_CALL_NUMBER;setup.style.display=setup.style.display==='block'?'none':'block';}
 document.getElementById('changeNumber').addEventListener('click',showSetup);
-document.getElementById('saveNumber').addEventListener('click',()=>{const number=phoneInput.value.trim();if(!/^\+?[0-9][0-9\s()-]{7,18}$/.test(number)){alert('Please enter a valid phone number, including the country code.');return;}localStorage.setItem('alwaysHereCallNumber',number.replace(/[\s()-]/g,''));setup.style.display='none';alert('Call number saved on this device. ♡');});
-document.getElementById('callButton').addEventListener('click',()=>{const number=localStorage.getItem('alwaysHereCallNumber');if(!number){setup.style.display='block';phoneInput.focus();return;}window.location.href='tel:'+number;});
-</script>
-</body>
-</html>
+document.getElementById('saveNumber').addEventListener('click',()=>{const number=phoneInput.value.trim();if(!/^\+?[0-9][0-9\s()-]{7,18}$/.test(number)){alert('Please enter a valid phone number, including the country code.');return;}localStorage.setItem('alwaysHereCallNumber',number.replace(/[\s()-]/g,''));setup.style.display='none';alert('Number saved on this device. ♡');});
+document.getElementById('callButton').addEventListener('click',()=>{const number=localStorage.getItem('alwaysHereCallNumber')||DEFAULT_CALL_NUMBER;if(!number){setup.style.display='block';phoneInput.focus();return;}window.location.href='tel:'+number;});
+</script></body></html>
